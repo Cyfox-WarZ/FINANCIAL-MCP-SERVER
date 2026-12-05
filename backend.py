@@ -34,9 +34,9 @@ class FinancialBackend:
     def __init__(self, client):
         self.client = client
 
-    def request(self, method, path, **kwargs):
+    async def request(self, method, path, **kwargs):
         try:
-            response = self.client.request(method, path, **kwargs)
+            response = await self.client.request(method, path, **kwargs)
         except httpx.TimeoutException:
             raise BackendError('Financial backend timed out; retry later.') from None
         except httpx.RequestError:
@@ -53,15 +53,15 @@ class FinancialBackend:
             raise BackendError('Unexpected financial backend response.')
         return result
 
-    def list_filings(self):
-        result = self.request('GET', '/metadata')
+    async def list_filings(self):
+        result = await self.request('GET', '/metadata')
         if not isinstance(result.get('companies'), dict) or not isinstance(result.get('available_pairs'), list):
             raise BackendError('Unexpected filing metadata.')
         return result
 
-    def financial_query(self, question, tickers, years):
+    async def financial_query(self, question, tickers, years):
         query = FinancialQuery(question=question, tickers=tickers, years=years)
-        result = self.request('POST', '/query', json=query.model_dump())
+        result = await self.request('POST', '/query', json=query.model_dump())
         if (not isinstance(result.get('answer'), str)
             or result.get('question') != query.question
             or not isinstance(result.get('sources'), list)
@@ -75,4 +75,4 @@ class FinancialBackend:
 
 
 def open_backend():
-    return httpx.Client(base_url=os.getenv('FINANCIAL_API_URL', 'http://127.0.0.1:8001'), timeout=httpx.Timeout(float(os.getenv('FINANCIAL_API_TIMEOUT', '150')), connect=3), trust_env=False)
+    return httpx.AsyncClient(base_url=os.getenv('FINANCIAL_API_URL', 'http://127.0.0.1:8001'), timeout=httpx.Timeout(float(os.getenv('FINANCIAL_API_TIMEOUT', '150')), connect=3), trust_env=False)
