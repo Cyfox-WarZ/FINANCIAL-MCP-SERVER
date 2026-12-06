@@ -1,5 +1,6 @@
 """HTTP adapter for the Financial RAG API or its Redis gateway."""
 import os
+import json
 import httpx
 from pydantic import BaseModel, Field, field_validator
 
@@ -29,6 +30,23 @@ class FinancialQuery(BaseModel):
 
 class BackendError(RuntimeError):
     pass
+
+MAX_RESPONSE_BYTES = 512 * 1024
+
+
+def enforce_response_limit(result):
+    size = len(
+        json.dumps(result, ensure_ascii=False).encode("utf-8")
+    )
+
+    if size > MAX_RESPONSE_BYTES:
+        raise BackendError(
+            "Financial response exceeds the MCP size limit. "
+            "Query fewer companies or fiscal years."
+        )
+
+    return result
+
 
 class FinancialBackend:
     def __init__(self, client):
@@ -71,7 +89,7 @@ class FinancialBackend:
             or not isinstance(result.get('missing'), list)
             or not isinstance(result.get('detected_metrics'), list)):
             raise BackendError('Unexpected financial query response.')
-        return result
+        return enforce_response_limit(result)
 
 
 def open_backend():
