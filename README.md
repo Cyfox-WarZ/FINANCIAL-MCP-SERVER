@@ -48,3 +48,14 @@ without duplicating models or financial index files.
 
 - [Financial RAG Engine](https://github.com/Cyfox-WarZ/FINANCIAL-RAG-ENGINE)
 - [Redis API Cache](https://github.com/Cyfox-WarZ/REDIS-API-CACHE)
+
+## v1.1.0 - Reliability Upgrade
+
+- Asynchronous MCP tools and HTTP backend.
+- Concurrent tool discovery remains responsive during a blocked financial query.
+- Actual stdio concurrency regression test.
+- 512 KiB serialized financial response limit without silent citation truncation.
+- 14 passing automated tests, up from 10.
+
+The response limit is application-defined and does not limit the initial HTTP download.
+The server remains a local stdio integration rather than a remotely deployed service.
