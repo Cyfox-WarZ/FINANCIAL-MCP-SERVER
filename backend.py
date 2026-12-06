@@ -31,7 +31,7 @@ class FinancialQuery(BaseModel):
 class BackendError(RuntimeError):
     pass
 
-MAX_RESPONSE_BYTES = 512 * 1024
+MAX_RESPONSE_BYTES = 100 * 1024
 
 
 def enforce_response_limit(result):
