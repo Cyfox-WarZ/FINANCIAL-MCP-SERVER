@@ -59,3 +59,12 @@ without duplicating models or financial index files.
 
 The response limit is application-defined and does not limit the initial HTTP download.
 The server remains a local stdio integration rather than a remotely deployed service.
+
+## v1.2.0 - Response budget
+
+Financial query results are limited to 100 KiB of serialized
+JSON. Oversized responses return a tool error instead of
+silently truncating evidence. The limit applies after HTTP
+response parsing.
+
+17 tests passed, including response-size boundary checks.
