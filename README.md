@@ -1,11 +1,11 @@
 # Financial MCP Server
 
-A local Model Context Protocol (MCP) stdio adapter for the [Financial RAG Engine v2.1.0](https://github.com/Cyfox-WarZ/FINANCIAL-RAG-ENGINE/tree/v2.1.0). Calls the Redis API gateway at port 8001 by default, or the original FastAPI at port 8000. Does not load models or index files itself.
+A local Model Context Protocol (MCP) stdio adapter for the [Financial RAG Engine](https://github.com/Cyfox-WarZ/FINANCIAL-RAG-ENGINE/tree/streamlit-deployment). Calls the Redis API gateway at port 8001 by default, or the original FastAPI at port 8000. Does not load models or index files itself.
 
 ## Tools
 
 - `list_filings()`: available companies and fiscal-year pairs.
-- `financial_query(question, tickers, years)`: full upstream answer, evidence, citation report, missing pairs and detected metrics. Input shape is validated; upstream enforces supported scope. Errors become MCP tool errors.
+- `financial_query(question, tickers, years)`: full upstream answer, evidence, citation report, missing pairs and detected metrics. The adapter validates input shape and the upstream enforces supported scope. An unsupported scope, unavailable upstream, or response above the 100 KiB limit becomes an MCP tool error.
 
 ## Run (Windows PowerShell)
 
@@ -29,13 +29,13 @@ Local stdio only. No remote auth, deployment, arbitrary file access or independe
 
 ## Verified results
 
-- 10/10 unit tests passed.
-- Live MCP stdio initialization successful.
-- Both financial tools discovered by an MCP client.
-- End-to-end financial query completed successfully.
-- Apple FY2024 revenue correctly returned as $391.035 billion.
-- 10 source evidence entries returned.
-- Live MCP smoke test passed.
+On 2026-12-11, all 17 tests passed. A real stdio session discovered both tools and returned 15 company–year pairs. Through the real WSL Redis gateway, the Apple FY2024 query returned $391,035 million with four cited chunks. The complete MCP payload matched the direct FastAPI response. The unsupported-ticker request and both tools against an unavailable upstream returned MCP errors.
+
+Use the running gateway URL as `FINANCIAL_API_URL` and point `--reference-api` at the direct RAG API for the same-payload assertion. Use `--expect-upstream-down` in a separate run with an intentionally unavailable local upstream.
+
+```powershell
+.\.venv\Scripts\python.exe smoke.py --reference-api http://127.0.0.1:8000
+```
 
 ## Integrated architecture
 
