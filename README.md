@@ -37,6 +37,14 @@ Use the running gateway URL as `FINANCIAL_API_URL` and point `--reference-api` a
 .\.venv\Scripts\python.exe smoke.py --reference-api http://127.0.0.1:8000
 ```
 
+The statement-reconstruction follow-up verified both Microsoft FY2024
+queries through the same stdio `financial_query` tool and real Redis
+gateway. Operating cash flow returned $118,548 million with citations to
+PDF pages 221, 222, and 232. Total assets returned $512,163 million with
+citations to pages 201 and 209. Both deterministic payloads matched the
+direct API at RAG revision `5b4addb`. The 17-test suite passed again.
+[RAG review results](https://github.com/Cyfox-WarZ/FINANCIAL-RAG-ENGINE/pull/1)
+
 ## Integrated architecture
 
 MCP Client -> Financial MCP Server -> Redis API Cache -> Financial RAG Engine
