@@ -1,3 +1,5 @@
+🚀 **[Open the live Streamlit demo](https://financial-rag-engine-u8pxfc6k7dcqjjshxkjgwp.streamlit.app/)**
+
 # Financial MCP Server
 
 A local Model Context Protocol (MCP) stdio adapter for the [Financial RAG Engine](https://github.com/Cyfox-WarZ/FINANCIAL-RAG-ENGINE/tree/streamlit-deployment). Calls the Redis API gateway at port 8001 by default, or the original FastAPI at port 8000. Does not load models or index files itself.
